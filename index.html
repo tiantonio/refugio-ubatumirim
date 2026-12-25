@@ -128,13 +128,13 @@
       transform: translate(-50%, -50%);
       object-fit: cover;
       z-index: 1;
-      opacity: 0.65;
+      opacity: 1;
     }
 
     .hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to bottom, rgba(11, 17, 23, 0.45), rgba(11, 17, 23, 0.88));
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.35));
       z-index: 2;
     }
 
@@ -443,7 +443,7 @@
   <!-- HERO -->
   <section class="hero">
     <!-- Quando o vídeo estiver pronto no Cloudinary, substitua o src abaixo -->
-    <video autoplay muted loop playsinline poster="">
+    <video id="bg-video" autoplay muted loop playsinline poster="">
       <source src="video_background_site_8s.mp4" type="video/mp4" />
     </video>
     <div class="hero-overlay"></div>
@@ -656,6 +656,7 @@
       document.getElementById('bp-title').textContent = data.title;
       document.getElementById('bp-desc').textContent = data.desc;
     }
+    document.getElementById('bg-video').playbackRate = 0.5;
   </script>
 </body>
 </html>
