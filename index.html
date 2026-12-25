@@ -261,6 +261,43 @@
       border-bottom: 1px solid var(--border);
     }
 
+    /* Capa clicável do Card (Casa Menor) */
+    .stay-img-cover {
+      position: relative;
+      height: 240px;
+      overflow: hidden;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+      background: #0f1b24;
+    }
+
+    .stay-img-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .stay-img-cover:hover img {
+      transform: scale(1.04);
+    }
+
+    .photo-badge {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(11, 17, 23, 0.78);
+      backdrop-filter: blur(6px);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      pointer-events: none;
+    }
+
     .stay-body {
       padding: 1.8rem;
       display: flex;
@@ -406,6 +443,91 @@
       margin-bottom: 1.5rem;
     }
 
+    /* Lightbox / Carrossel */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 9999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 1000px;
+    }
+
+    .lightbox-stage img {
+      max-width: 90%;
+      max-height: 78vh;
+      border-radius: 10px;
+      object-fit: contain;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      font-size: 1.6rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .lightbox-nav:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .lightbox-prev { left: 0; }
+    .lightbox-next { right: 0; }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 28px;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 2.2rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .lightbox-info {
+      margin-top: 16px;
+      text-align: center;
+      color: #e2e8f0;
+      font-size: 0.95rem;
+    }
+
+    .lightbox-counter {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 4px;
+    }
+
     footer {
       text-align: center;
       padding: 2.5rem 6%;
@@ -421,123 +543,12 @@
       .blueprint-wrapper {
         grid-template-columns: 1fr;
       }
+      .lightbox-nav {
+        width: 38px;
+        height: 38px;
+        font-size: 1.3rem;
+      }
     }
-
-    /* Galeria Casa Menor */
-.gallery-section {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 64px 20px;
-}
-
-.gallery-section h2 {
-  font-size: 1.9rem;
-  margin-bottom: 8px;
-  color: #1f2937;
-}
-
-.gallery-subtitle {
-  color: #6b7280;
-  margin-bottom: 28px;
-  font-size: 1rem;
-}
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-
-.gallery-item {
-  position: relative;
-  border-radius: 12px;
-  overflow: hidden;
-  background: #f3f4f6;
-  cursor: pointer;
-  aspect-ratio: 4 / 3;
-}
-
-.gallery-item.featured {
-  grid-column: span 3;
-  aspect-ratio: 16 / 9;
-}
-
-.gallery-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.35s ease;
-}
-
-.gallery-item:hover img {
-  transform: scale(1.03);
-}
-
-.gallery-caption {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 10px 14px;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent);
-  color: #ffffff;
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-
-/* Lightbox (foto em tela cheia) */
-.lightbox {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.9);
-  z-index: 9999;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-}
-
-.lightbox.active {
-  display: flex;
-}
-
-.lightbox img {
-  max-width: 95%;
-  max-height: 90vh;
-  border-radius: 8px;
-  object-fit: contain;
-}
-
-.lightbox-close {
-  position: absolute;
-  top: 20px;
-  right: 28px;
-  color: #ffffff;
-  font-size: 2rem;
-  cursor: pointer;
-  line-height: 1;
-}
-
-@media (max-width: 768px) {
-  .gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-  }
-  .gallery-item.featured {
-    grid-column: span 2;
-    aspect-ratio: 4 / 3;
-  }
-}
-
-@media (max-width: 480px) {
-  .gallery-grid {
-    grid-template-columns: 1fr;
-  }
-  .gallery-item.featured {
-    grid-column: span 1;
-  }
-}
   </style>
 </head>
 <body>
@@ -573,53 +584,6 @@
       </div>
     </div>
   </section>
-  <section class="gallery-section" id="casa-menor">
-  <h2>Casa Menor</h2>
-  <p class="gallery-subtitle">Ambiente integrado, varanda com rede, ar-condicionado e lavanderia completa.</p>
-
-  <div class="gallery-grid">
-    <div class="gallery-item featured" onclick="openLightbox('casa-menor-fachada.jpg')">
-      <img src="casa-menor-fachada.jpg" alt="Fachada e varanda da Casa Menor" loading="lazy" />
-      <span class="gallery-caption">Fachada e Varanda</span>
-    </div>
-
-    <div class="gallery-item" onclick="openLightbox('casa-menor-sala-cozinha.jpg')">
-      <img src="casa-menor-sala-cozinha.jpg" alt="Visão geral da cozinha e sala integrada" loading="lazy" />
-      <span class="gallery-caption">Cozinha e Sala</span>
-    </div>
-
-    <div class="gallery-item" onclick="openLightbox('casa-menor-bancada-fogao.jpg')">
-      <img src="casa-menor-bancada-fogao.jpg" alt="Bancada, pia e fogão" loading="lazy" />
-      <span class="gallery-caption">Bancada e Fogão</span>
-    </div>
-
-    <div class="gallery-item" onclick="openLightbox('casa-menor-lavanderia.jpg')">
-      <img src="casa-menor-lavanderia.jpg" alt="Área de refeições e lavanderia completa" loading="lazy" />
-      <span class="gallery-caption">Refeições e Lavanderia</span>
-    </div>
-
-    <div class="gallery-item" onclick="openLightbox('casa-menor-sala-tv.jpg')">
-      <img src="casa-menor-sala-tv.jpg" alt="Sala de estar com TV" loading="lazy" />
-      <span class="gallery-caption">Sala de Estar</span>
-    </div>
-
-    <div class="gallery-item" onclick="openLightbox('casa-menor-quarto.jpg')">
-      <img src="casa-menor-quarto.jpg" alt="Quarto com cama de casal e ar-condicionado" loading="lazy" />
-      <span class="gallery-caption">Quarto com Ar-Condicionado</span>
-    </div>
-
-    <div class="gallery-item" onclick="openLightbox('casa-menor-banheiro.jpg')">
-      <img src="casa-menor-banheiro.jpg" alt="Banheiro com box de vidro" loading="lazy" />
-      <span class="gallery-caption">Banheiro</span>
-    </div>
-  </div>
-</section>
-
-<!-- Lightbox -->
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <span class="lightbox-close" aria-label="Fechar">&times;</span>
-  <img id="lightbox-img" src="" alt="Foto ampliada" />
-</div>
 
   <!-- STAYS (AIRBNB SEPARADO) -->
   <section id="stays">
@@ -646,9 +610,12 @@
         </div>
       </article>
 
-      <!-- Casa Menor -->
+      <!-- Casa Menor (com capa clicável -> abre galeria de 7 fotos) -->
       <article class="stay-card">
-        <div class="stay-img-placeholder" data-i18n="photoPlaceholder2">Foto da Casa Menor (em breve)</div>
+        <div class="stay-img-cover" onclick="openGallery(0)" role="button" tabindex="0" aria-label="Abrir galeria de fotos da Casa Menor">
+          <img src="image/casa-menor-fachada.jpeg" alt="Fachada e varanda da Casa Menor" />
+          <span class="photo-badge" data-i18n="guestPhotoBadge">Ver 7 fotos</span>
+        </div>
         <div class="stay-body">
           <span class="stay-tag" data-i18n="guestTag">Residência Anexa</span>
           <h3 data-i18n="guestTitle">Casa Menor</h3>
@@ -680,10 +647,10 @@
           Aqui entrará a ilustração técnica / planta das 2 casas
         </div>
 
-        <button class="hotspot active" onclick="selectPoint(1, this)">1</button>
-        <button class="hotspot" onclick="selectPoint(2, this)">2</button>
-        <button class="hotspot" onclick="selectPoint(3, this)">3</button>
-        <button class="hotspot" onclick="selectPoint(4, this)">4</button>
+        <button class="hotspot hotspot-1 active" onclick="selectPoint(1, this)">1</button>
+        <button class="hotspot hotspot-2" onclick="selectPoint(2, this)">2</button>
+        <button class="hotspot hotspot-3" onclick="selectPoint(3, this)">3</button>
+        <button class="hotspot hotspot-4" onclick="selectPoint(4, this)">4</button>
       </div>
 
       <div class="blueprint-panel">
@@ -697,11 +664,35 @@
     </div>
   </section>
 
+  <!-- LIGHTBOX / CARROSSEL DE FOTOS -->
+  <div class="lightbox" id="lightbox" onclick="closeGalleryOnBackdrop(event)">
+    <button class="lightbox-close" onclick="closeGallery()" aria-label="Fechar">&times;</button>
+    <div class="lightbox-stage">
+      <button class="lightbox-nav lightbox-prev" onclick="changeSlide(-1)" aria-label="Foto anterior">&#8249;</button>
+      <img id="lightbox-img" src="" alt="Foto ampliada" />
+      <button class="lightbox-nav lightbox-next" onclick="changeSlide(1)" aria-label="Próxima foto">&#8250;</button>
+    </div>
+    <div class="lightbox-info">
+      <div id="lightbox-caption"></div>
+      <div class="lightbox-counter" id="lightbox-counter"></div>
+    </div>
+  </div>
+
   <footer>
     <span data-i18n="footerText">Ubatumirim · Ubatuba, São Paulo · Brasil</span>
   </footer>
 
   <script>
+    const guestHousePhotos = [
+      { src: "image/casa-menor-fachada.jpeg", pt: "Fachada e Varanda", en: "Facade & Porch" },
+      { src: "image/casa-menor-sala-cozinha.jpeg", pt: "Visão Geral — Cozinha e Sala", en: "Overview — Kitchen & Living Area" },
+      { src: "image/casa-menor-bancada-fogao.jpeg", pt: "Bancada, Pia e Fogão", en: "Countertop, Sink & Stove" },
+      { src: "image/casa-menor-lavanderia.jpeg", pt: "Área de Refeições e Lavanderia", en: "Dining & Laundry Area" },
+      { src: "image/casa-menor-sala-tv.jpeg", pt: "Sala de Estar com TV", en: "Living Room with TV" },
+      { src: "image/casa-menor-quarto.jpeg", pt: "Quarto com Ar-Condicionado", en: "Bedroom with Air Conditioning" },
+      { src: "image/casa-menor-banheiro.jpeg", pt: "Banheiro", en: "Bathroom" }
+    ];
+
     const translations = {
       pt: {
         navStays: "Hospedagem",
@@ -714,7 +705,7 @@
         staysTitle: "Experiência de Temporada",
         staysSubtitle: "Escolha a residência ideal para a sua estadia e reserve diretamente pelo Airbnb.",
         photoPlaceholder1: "Foto da Casa Principal (em breve)",
-        photoPlaceholder2: "Foto da Casa Menor (em breve)",
+        guestPhotoBadge: "Ver 7 fotos",
         mainTag: "Residência Principal",
         mainTitle: "Casa Maior",
         mainDesc: "Ampla, arejada e cercada pela Mata Atlântica. Ideal para famílias e grupos que buscam conforto total perto da praia de Ubatumirim.",
@@ -754,7 +745,7 @@
         staysTitle: "Seasonal Stays",
         staysSubtitle: "Choose the ideal residence for your trip and book directly on Airbnb.",
         photoPlaceholder1: "Main House Photo (coming soon)",
-        photoPlaceholder2: "Guest House Photo (coming soon)",
+        guestPhotoBadge: "View 7 photos",
         mainTag: "Main Residence",
         mainTitle: "Main House",
         mainDesc: "Spacious, airy, and surrounded by Atlantic Forest. Ideal for families and groups looking for complete comfort near Ubatumirim beach.",
@@ -787,6 +778,7 @@
 
     let currentLang = 'pt';
     let currentPoint = 1;
+    let currentSlide = 0;
 
     function setLang(lang) {
       currentLang = lang;
@@ -804,6 +796,10 @@
       const waBtn = document.getElementById('whatsapp-btn');
       waBtn.href = `https://wa.me/5511999550065?text=${encodeURIComponent(translations[lang].waText)}`;
       updateBlueprintPanel();
+
+      if (document.getElementById('lightbox').classList.contains('active')) {
+        renderSlide();
+      }
     }
 
     function selectPoint(point, el) {
@@ -819,19 +815,47 @@
       document.getElementById('bp-title').textContent = data.title;
       document.getElementById('bp-desc').textContent = data.desc;
     }
+
+    function openGallery(index) {
+      currentSlide = index;
+      renderSlide();
+      document.getElementById('lightbox').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeGallery() {
+      document.getElementById('lightbox').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function closeGalleryOnBackdrop(e) {
+      if (e.target.id === 'lightbox') {
+        closeGallery();
+      }
+    }
+
+    function changeSlide(step) {
+      currentSlide = (currentSlide + step + guestHousePhotos.length) % guestHousePhotos.length;
+      renderSlide();
+    }
+
+    function renderSlide() {
+      const photo = guestHousePhotos[currentSlide];
+      const img = document.getElementById('lightbox-img');
+      img.src = photo.src;
+      img.alt = photo[currentLang];
+      document.getElementById('lightbox-caption').textContent = photo[currentLang];
+      document.getElementById('lightbox-counter').textContent = `${currentSlide + 1} / ${guestHousePhotos.length}`;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('lightbox').classList.contains('active')) return;
+      if (e.key === 'Escape') closeGallery();
+      if (e.key === 'ArrowRight') changeSlide(1);
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+
     document.getElementById('bg-video').playbackRate = 0.5;
-
-    function openLightbox(src) {
-  const lb = document.getElementById('lightbox');
-  const img = document.getElementById('lightbox-img');
-  img.src = src;
-  lb.classList.add('active');
-}
-
-function closeLightbox() {
-  document.getElementById('lightbox').classList.remove('active');
-}
-    
   </script>
 </body>
 </html>
