@@ -367,7 +367,7 @@
 
     .blueprint-canvas {
       position: relative;
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 16 / 9;
       border: 1px solid rgba(56, 189, 248, 0.4);
       border-radius: 12px;
       background: rgba(7, 19, 34, 0.85);
@@ -375,46 +375,48 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem;
-      text-align: center;
+      padding: 0;
+      overflow: hidden;
     }
 
-    .blueprint-grid-label {
-      color: rgba(56, 189, 248, 0.65);
-      font-family: monospace;
-      font-size: 0.85rem;
-      letter-spacing: 1px;
+    .blueprint-canvas img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .hotspot {
       position: absolute;
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      background: rgba(56, 189, 248, 0.2);
+      background: rgba(56, 189, 248, 0.3);
       border: 2px solid var(--accent);
       color: var(--text-main);
       font-weight: 700;
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       transition: transform 0.2s, background 0.2s;
-      box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.6);
+      z-index: 5;
     }
 
     .hotspot:hover,
     .hotspot.active {
       background: var(--accent);
       color: var(--bg-dark);
-      transform: scale(1.15);
+      transform: scale(1.2);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.9);
     }
 
-    .hotspot-1 { top: 28%; left: 26%; }
-    .hotspot-2 { top: 22%; right: 24%; }
-    .hotspot-3 { bottom: 30%; left: 38%; }
-    .hotspot-4 { bottom: 26%; right: 22%; }
+    .hotspot-1 { top: 26%; right: 12%; }
+    .hotspot-2 { top: 40%; right: 12%; }
+    .hotspot-3 { top: 54%; right: 12%; }
+    .hotspot-4 { top: 68%; right: 12%; }
 
     .blueprint-panel {
       background: rgba(11, 17, 23, 0.85);
@@ -569,7 +571,6 @@
 
   <!-- HERO -->
   <section class="hero">
-    <!-- Quando o vídeo estiver pronto no Cloudinary, substitua o src abaixo -->
     <video id="bg-video" autoplay muted loop playsinline poster="">
       <source src="video_backsite_sunset_boat.mp4" type="video/mp4" />
     </video>
@@ -642,10 +643,7 @@
 
     <div class="blueprint-wrapper">
       <div class="blueprint-canvas">
-        <div class="blueprint-grid-label" data-i18n="blueprintLabel">
-          [ BLUEPRINT INTERATIVO ]<br/>
-          Aqui entrará a ilustração técnica / planta das 2 casas
-        </div>
+        <img src="image/casa-maior-blueprint.jpeg" alt="Planta Técnica Casa Maior" />
 
         <button class="hotspot hotspot-1 active" onclick="selectPoint(1, this)">1</button>
         <button class="hotspot hotspot-2" onclick="selectPoint(2, this)">2</button>
@@ -654,9 +652,9 @@
       </div>
 
       <div class="blueprint-panel">
-        <div class="blueprint-code" id="bp-code">SYS-01 · ESTRUTURA</div>
-        <h3 id="bp-title">Laje Estrutural e Manutenção Anual</h3>
-        <p id="bp-desc">Construção sólida com revisões e pintura executadas anualmente. Casa pronta para uso imediato ou rentabilização sem reformas pendentes.</p>
+        <div class="blueprint-code" id="bp-code">SYS-01 · ESTRUTURA & MADEIRAMENTO</div>
+        <h3 id="bp-title">3 Lajes, Pé-Direito Alto e Castanheira</h3>
+        <p id="bp-desc">Construção em 2 pavimentos (térreo e 1º andar) com estrutura sólida de 3 lajes, pé-direito alto para excelente ventilação natural e madeiramento estrutural 100% em castanheira, garantindo altíssima resistência.</p>
         <a id="whatsapp-btn" href="https://wa.me/5511999550065?text=Ol%C3%A1!%20Tenho%20interesse%20em%20saber%20mais%20sobre%20a%20venda%20da%20propriedade%20em%20Ubatumirim." target="_blank" rel="noopener" class="btn btn-whatsapp" data-i18n="btnWhatsapp">
           Falar sobre a compra no WhatsApp
         </a>
@@ -728,27 +726,11 @@
         footerText: "Ubatumirim · Ubatuba, São Paulo · Brasil",
         waText: "Olá! Tenho interesse em saber mais sobre a venda da propriedade em Ubatumirim.",
         points: {
-  1: {
-    code: "SYS-01 · ESTRUTURA & MADEIRAMENTO",
-    title: "3 Lajes, Pé-Direito Alto e Castanheira",
-    desc: "Construção em 2 pavimentos (térreo e 1º andar) com estrutura sólida de 3 lajes, pé-direito alto para excelente ventilação natural e madeiramento estrutural 100% em castanheira, garantindo altíssima resistência."
-  },
-  2: {
-    code: "SYS-02 · ELÉTRICA, AUTOMAÇÃO & HIDRÁULICA",
-    title: "Fiação Nova, Segurança e Manutenção Fácil",
-    desc: "Sistema elétrico com fiação completamente nova, automação residencial e vigilância por câmeras. Caixa d'água externa posicionada para aproveitar o ambiente e facilitar qualquer manutenção."
-  },
-  3: {
-    code: "SYS-03 · AMBIENTES INTERNOS",
-    title: "4 Suítes + 1 Dormitório Térreo",
-    desc: "Planta ampla e arejada com sala e cozinha generosas, lavanderia e banheiro completos, além de varandas tanto no andar térreo quanto no pavimento superior."
-  },
-  4: {
-    code: "SYS-04 · LAZER & GARAGEM",
-    title: "Piscina, Quiosque e 5 Vagas",
-    desc: "Área externa completa com piscina, quiosque com churrasqueira, depósito e garagem para até 5 carros — no mesmo terreno da Casa Menor, ideal para moradia ou operação dupla no Airbnb."
-  }
-}
+          1: { code: "SYS-01 · ESTRUTURA & MADEIRAMENTO", title: "3 Lajes, Pé-Direito Alto e Castanheira", desc: "Construção em 2 pavimentos (térreo e 1º andar) com estrutura sólida de 3 lajes, pé-direito alto para excelente ventilação natural e madeiramento estrutural 100% em castanheira, garantindo altíssima resistência." },
+          2: { code: "SYS-02 · ELÉTRICA, AUTOMAÇÃO & HIDRÁULICA", title: "Fiação Nova, Segurança e Manutenção Fácil", desc: "Sistema elétrico com fiação completamente nova, automação residencial e vigilância por câmeras. Caixa d'água externa posicionada para aproveitar o ambiente e facilitar qualquer manutenção." },
+          3: { code: "SYS-03 · AMBIENTES INTERNOS", title: "4 Suítes + 1 Dormitório Térreo", desc: "Planta ampla e arejada com sala e cozinha generosas, lavanderia e banheiro completos, além de varandas tanto no andar térreo quanto no pavimento superior." },
+          4: { code: "SYS-04 · LAZER & GARAGEM", title: "Piscina, Quiosque e 5 Vagas", desc: "Área externa completa com piscina, quiosque com churrasqueira, depósito e garagem para até 5 carros — no mesmo terreno da Casa Menor, ideal para moradia ou operação dupla no Airbnb." }
+        }
       },
       en: {
         navStays: "Stays",
@@ -784,27 +766,11 @@
         footerText: "Ubatumirim · Ubatuba, São Paulo · Brazil",
         waText: "Hello! I'm interested in learning more about purchasing the property in Ubatumirim.",
         points: {
-  1: {
-    code: "SYS-01 · STRUCTURE & TIMBER",
-    title: "3-Slab Build, High Ceilings & Hardwood",
-    desc: "Two-story construction (ground and upper floor) built on a solid 3-slab structure, high ceilings for natural cross-ventilation, and structural framing in durable castanheira hardwood."
-  },
-  2: {
-    code: "SYS-02 · ELECTRICAL, AUTOMATION & WATER",
-    title: "New Wiring, Smart Security & Easy Access",
-    desc: "Completely new electrical wiring, home automation, and camera surveillance. External water tank integrated into the setting for natural efficiency and straightforward maintenance."
-  },
-  3: {
-    code: "SYS-03 · INTERIOR LAYOUT",
-    title: "4 Suites + 1 Ground-Floor Bedroom",
-    desc: "Spacious living room and kitchen, full laundry area and bathroom, plus wrap-around balconies on both the ground and upper floors."
-  },
-  4: {
-    code: "SYS-04 · LEISURE & PARKING",
-    title: "Pool, BBQ Pavilion & 5-Car Garage",
-    desc: "Complete outdoor leisure area featuring a swimming pool, covered pavilion with barbecue grill, storage room, and parking for up to 5 cars — sharing the lot with the Guest House."
-  }
-}
+          1: { code: "SYS-01 · STRUCTURE & TIMBER", title: "3-Slab Build, High Ceilings & Hardwood", desc: "Two-story construction (ground and upper floor) built on a solid 3-slab structure, high ceilings for natural cross-ventilation, and structural framing in durable castanheira hardwood." },
+          2: { code: "SYS-02 · ELECTRICAL, AUTOMATION & WATER", title: "New Wiring, Smart Security & Easy Access", desc: "Completely new electrical wiring, home automation, and camera surveillance. External water tank integrated into the setting for natural efficiency and straightforward maintenance." },
+          3: { code: "SYS-03 · INTERIOR LAYOUT", title: "4 Suites + 1 Ground-Floor Bedroom", desc: "Spacious living room and kitchen, full laundry area and bathroom, plus wrap-around balconies on both the ground and upper floors." },
+          4: { code: "SYS-04 · LEISURE & PARKING", title: "Pool, BBQ Pavilion & 5-Car Garage", desc: "Complete outdoor leisure area featuring a swimming pool, covered pavilion with barbecue grill, storage room, and parking for up to 5 cars — sharing the lot with the Guest House." }
+        }
       }
     };
 
