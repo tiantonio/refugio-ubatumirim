@@ -250,18 +250,6 @@
       border-color: rgba(255, 255, 255, 0.28);
     }
 
-    .stay-img-placeholder {
-      height: 240px;
-      background: linear-gradient(135deg, #1b2a38, #0f1b24);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    /* Capa clicável do Card (Casa Menor) */
     .stay-img-cover {
       position: relative;
       height: 240px;
@@ -360,7 +348,7 @@
       max-width: 1120px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
+      grid-template-columns: 1.35fr 1fr;
       gap: 2.5rem;
       align-items: center;
     }
@@ -372,10 +360,6 @@
       border-radius: 12px;
       background: rgba(7, 19, 34, 0.85);
       box-shadow: 0 0 40px rgba(56, 189, 248, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
       overflow: hidden;
     }
 
@@ -388,20 +372,20 @@
 
     .hotspot {
       position: absolute;
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      background: rgba(56, 189, 248, 0.3);
+      background: rgba(56, 189, 248, 0.35);
       border: 2px solid var(--accent);
       color: var(--text-main);
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       transition: transform 0.2s, background 0.2s;
-      box-shadow: 0 0 15px rgba(56, 189, 248, 0.6);
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.65);
       z-index: 5;
     }
 
@@ -409,14 +393,14 @@
     .hotspot.active {
       background: var(--accent);
       color: var(--bg-dark);
-      transform: scale(1.2);
+      transform: scale(1.18);
       box-shadow: 0 0 20px rgba(56, 189, 248, 0.9);
     }
 
-    .hotspot-1 { top: 26%; right: 12%; }
-    .hotspot-2 { top: 40%; right: 12%; }
-    .hotspot-3 { top: 54%; right: 12%; }
-    .hotspot-4 { top: 68%; right: 12%; }
+    .hotspot-1 { top: 14%; right: 27%; }
+    .hotspot-2 { top: 24%; right: 27%; }
+    .hotspot-3 { top: 34%; right: 27%; }
+    .hotspot-4 { top: 44%; right: 27%; }
 
     .blueprint-panel {
       background: rgba(11, 17, 23, 0.85);
@@ -594,18 +578,21 @@
     </div>
 
     <div class="stays-grid">
-      <!-- Casa Maior -->
+      <!-- Casa Maior (com capa clicável -> abre galeria de 10 fotos) -->
       <article class="stay-card">
-        <div class="stay-img-placeholder" data-i18n="photoPlaceholder1">Foto da Casa Principal (em breve)</div>
+        <div class="stay-img-cover" onclick="openGallery('main', 0)" role="button" tabindex="0" aria-label="Abrir galeria de fotos da Casa Maior">
+          <img src="image/casa-maior-fachada.jpeg" alt="Fachada principal da Casa Maior" />
+          <span class="photo-badge" data-i18n="mainPhotoBadge">Ver 10 fotos</span>
+        </div>
         <div class="stay-body">
           <span class="stay-tag" data-i18n="mainTag">Residência Principal</span>
           <h3 data-i18n="mainTitle">Casa Maior</h3>
           <p data-i18n="mainDesc">Ampla, arejada e cercada pela Mata Atlântica. Ideal para famílias e grupos que buscam conforto total perto da praia de Ubatumirim.</p>
           <ul class="stay-features">
-            <li data-i18n="featSuites">4 Suítes</li>
+            <li data-i18n="featSuites">4 Suítes + 1 Quarto</li>
             <li data-i18n="featAC">Ar-condicionado</li>
             <li>Starlink</li>
-            <li data-i18n="featTV">TVs</li>
+            <li data-i18n="featPool">Piscina & Quiosque</li>
           </ul>
           <a href="https://www.airbnb.com.br/rooms/41148840" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="btnBookMain">Ver disponibilidade no Airbnb</a>
         </div>
@@ -613,7 +600,7 @@
 
       <!-- Casa Menor (com capa clicável -> abre galeria de 7 fotos) -->
       <article class="stay-card">
-        <div class="stay-img-cover" onclick="openGallery(0)" role="button" tabindex="0" aria-label="Abrir galeria de fotos da Casa Menor">
+        <div class="stay-img-cover" onclick="openGallery('guest', 0)" role="button" tabindex="0" aria-label="Abrir galeria de fotos da Casa Menor">
           <img src="image/casa-menor-fachada.jpeg" alt="Fachada e varanda da Casa Menor" />
           <span class="photo-badge" data-i18n="guestPhotoBadge">Ver 7 fotos</span>
         </div>
@@ -681,15 +668,29 @@
   </footer>
 
   <script>
-    const guestHousePhotos = [
-      { src: "image/casa-menor-fachada.jpeg", pt: "Fachada e Varanda", en: "Facade & Porch" },
-      { src: "image/casa-menor-sala-cozinha.jpeg", pt: "Visão Geral — Cozinha e Sala", en: "Overview — Kitchen & Living Area" },
-      { src: "image/casa-menor-bancada-fogao.jpeg", pt: "Bancada, Pia e Fogão", en: "Countertop, Sink & Stove" },
-      { src: "image/casa-menor-lavanderia.jpeg", pt: "Área de Refeições e Lavanderia", en: "Dining & Laundry Area" },
-      { src: "image/casa-menor-sala-tv.jpeg", pt: "Sala de Estar com TV", en: "Living Room with TV" },
-      { src: "image/casa-menor-quarto.jpeg", pt: "Quarto com Ar-Condicionado", en: "Bedroom with Air Conditioning" },
-      { src: "image/casa-menor-banheiro.jpeg", pt: "Banheiro", en: "Bathroom" }
-    ];
+    const galleries = {
+      main: [
+        { src: "image/casa-maior-fachada.jpeg", pt: "Fachada Principal", en: "Main Facade" },
+        { src: "image/casa-maior-vista-mar.jpeg", pt: "Vista para o Mar e Mata", en: "Ocean & Forest View" },
+        { src: "image/casa-maior-varanda-superior.jpeg", pt: "Varanda Superior com Vista da Serra", en: "Upper Balcony & Mountain View" },
+        { src: "image/casa-maior-piscina.jpeg", pt: "Piscina e Quiosque", en: "Swimming Pool & Pavilion" },
+        { src: "image/casa-maior-quiosque.jpeg", pt: "Quiosque com Churrasqueira", en: "Covered BBQ Pavilion" },
+        { src: "image/casa-maior-varanda-terrea.jpeg", pt: "Varanda Térrea e Garagem", en: "Ground Porch & Garage" },
+        { src: "image/casa-maior-sala.jpeg", pt: "Sala de Estar Integrada", en: "Integrated Living Room" },
+        { src: "image/casa-maior-cozinha.jpeg", pt: "Cozinha Ampla", en: "Spacious Kitchen" },
+        { src: "image/casa-maior-suite.jpeg", pt: "Suíte com Ar-Condicionado", en: "Suite with Air Conditioning" },
+        { src: "image/casa-maior-banheiro.jpeg", pt: "Banheiro", en: "Bathroom" }
+      ],
+      guest: [
+        { src: "image/casa-menor-fachada.jpeg", pt: "Fachada e Varanda", en: "Facade & Porch" },
+        { src: "image/casa-menor-sala-cozinha.jpeg", pt: "Visão Geral — Cozinha e Sala", en: "Overview — Kitchen & Living Area" },
+        { src: "image/casa-menor-bancada-fogao.jpeg", pt: "Bancada, Pia e Fogão", en: "Countertop, Sink & Stove" },
+        { src: "image/casa-menor-lavanderia.jpeg", pt: "Área de Refeições e Lavanderia", en: "Dining & Laundry Area" },
+        { src: "image/casa-menor-sala-tv.jpeg", pt: "Sala de Estar com TV", en: "Living Room with TV" },
+        { src: "image/casa-menor-quarto.jpeg", pt: "Quarto com Ar-Condicionado", en: "Bedroom with Air Conditioning" },
+        { src: "image/casa-menor-banheiro.jpeg", pt: "Banheiro", en: "Bathroom" }
+      ]
+    };
 
     const translations = {
       pt: {
@@ -702,14 +703,14 @@
         heroBtnSale: "Conhecer a Propriedade",
         staysTitle: "Experiência de Temporada",
         staysSubtitle: "Escolha a residência ideal para a sua estadia e reserve diretamente pelo Airbnb.",
-        photoPlaceholder1: "Foto da Casa Principal (em breve)",
+        mainPhotoBadge: "Ver 10 fotos",
         guestPhotoBadge: "Ver 7 fotos",
         mainTag: "Residência Principal",
         mainTitle: "Casa Maior",
         mainDesc: "Ampla, arejada e cercada pela Mata Atlântica. Ideal para famílias e grupos que buscam conforto total perto da praia de Ubatumirim.",
-        featSuites: "4 Suítes",
+        featSuites: "4 Suítes + 1 Quarto",
         featAC: "Ar-condicionado",
-        featTV: "TVs",
+        featPool: "Piscina & Quiosque",
         btnBookMain: "Ver disponibilidade no Airbnb",
         guestTag: "Residência Anexa",
         guestTitle: "Casa Menor",
@@ -721,15 +722,14 @@
         saleEyebrow: "Oportunidade de Aquisição",
         saleTitle: "Raio-X da Propriedade Completa",
         saleSubtitle: "A venda engloba o terreno inteiro com as duas casas. Clique nos pontos técnicos do blueprint para explorar a estrutura.",
-        blueprintLabel: "[ BLUEPRINT INTERATIVO ]<br/>Aqui entrará a ilustração técnica / planta das 2 casas",
         btnWhatsapp: "Falar sobre a compra no WhatsApp",
         footerText: "Ubatumirim · Ubatuba, São Paulo · Brasil",
         waText: "Olá! Tenho interesse em saber mais sobre a venda da propriedade em Ubatumirim.",
         points: {
           1: { code: "SYS-01 · ESTRUTURA & MADEIRAMENTO", title: "3 Lajes, Pé-Direito Alto e Castanheira", desc: "Construção em 2 pavimentos (térreo e 1º andar) com estrutura sólida de 3 lajes, pé-direito alto para excelente ventilação natural e madeiramento estrutural 100% em castanheira, garantindo altíssima resistência." },
           2: { code: "SYS-02 · ELÉTRICA, AUTOMAÇÃO & HIDRÁULICA", title: "Fiação Nova, Segurança e Manutenção Fácil", desc: "Sistema elétrico com fiação completamente nova, automação residencial e vigilância por câmeras. Caixa d'água externa posicionada para aproveitar o ambiente e facilitar qualquer manutenção." },
-          3: { code: "SYS-03 · AMBIENTES INTERNOS", title: "4 Suítes + 1 Dormitório Térreo", desc: "Planta ampla e arejada com sala e cozinha generosas, lavanderia e banheiro completos, além de varandas tanto no andar térreo quanto no pavimento superior." },
-          4: { code: "SYS-04 · LAZER & GARAGEM", title: "Piscina, Quiosque e 5 Vagas", desc: "Área externa completa com piscina, quiosque com churrasqueira, depósito e garagem para até 5 carros — no mesmo terreno da Casa Menor, ideal para moradia ou operação dupla no Airbnb." }
+          3: { code: "SYS-03 · AMBIENTES INTERNOS", title: "4 Suítes Superiores + 1 Dormitório Térreo", desc: "Pavimento superior com 4 suítes completas e varanda com guarda-corpo de vidro. Térreo com sala e cozinha amplas, dormitório, lavanderia e banheiro completos." },
+          4: { code: "SYS-04 · LAZER & GARAGEM", title: "Piscina entre Varanda e Quiosque + 5 Vagas", desc: "Área externa completa com piscina posicionada entre a varanda frontal da casa e o quiosque com churrasqueira, além de depósito e garagem para até 5 carros." }
         }
       },
       en: {
@@ -742,14 +742,14 @@
         heroBtnSale: "Explore Property",
         staysTitle: "Seasonal Stays",
         staysSubtitle: "Choose the ideal residence for your trip and book directly on Airbnb.",
-        photoPlaceholder1: "Main House Photo (coming soon)",
+        mainPhotoBadge: "View 10 photos",
         guestPhotoBadge: "View 7 photos",
         mainTag: "Main Residence",
         mainTitle: "Main House",
         mainDesc: "Spacious, airy, and surrounded by Atlantic Forest. Ideal for families and groups looking for complete comfort near Ubatumirim beach.",
-        featSuites: "4 Suites",
+        featSuites: "4 Suites + 1 Bedroom",
         featAC: "Air Conditioning",
-        featTV: "Smart TVs",
+        featPool: "Pool & BBQ Pavilion",
         btnBookMain: "Check availability on Airbnb",
         guestTag: "Guest Residence",
         guestTitle: "Guest House",
@@ -761,21 +761,21 @@
         saleEyebrow: "Acquisition Opportunity",
         saleTitle: "Full Property Blueprint",
         saleSubtitle: "The sale includes the entire lot with both residences. Click the technical hotspots to explore the engineering and infrastructure.",
-        blueprintLabel: "[ INTERACTIVE BLUEPRINT ]<br/>Technical illustration / floor plan of both houses goes here",
         btnWhatsapp: "Inquire about purchase on WhatsApp",
         footerText: "Ubatumirim · Ubatuba, São Paulo · Brazil",
         waText: "Hello! I'm interested in learning more about purchasing the property in Ubatumirim.",
         points: {
           1: { code: "SYS-01 · STRUCTURE & TIMBER", title: "3-Slab Build, High Ceilings & Hardwood", desc: "Two-story construction (ground and upper floor) built on a solid 3-slab structure, high ceilings for natural cross-ventilation, and structural framing in durable castanheira hardwood." },
           2: { code: "SYS-02 · ELECTRICAL, AUTOMATION & WATER", title: "New Wiring, Smart Security & Easy Access", desc: "Completely new electrical wiring, home automation, and camera surveillance. External water tank integrated into the setting for natural efficiency and straightforward maintenance." },
-          3: { code: "SYS-03 · INTERIOR LAYOUT", title: "4 Suites + 1 Ground-Floor Bedroom", desc: "Spacious living room and kitchen, full laundry area and bathroom, plus wrap-around balconies on both the ground and upper floors." },
-          4: { code: "SYS-04 · LEISURE & PARKING", title: "Pool, BBQ Pavilion & 5-Car Garage", desc: "Complete outdoor leisure area featuring a swimming pool, covered pavilion with barbecue grill, storage room, and parking for up to 5 cars — sharing the lot with the Guest House." }
+          3: { code: "SYS-03 · INTERIOR LAYOUT", title: "4 Upper Suites + 1 Ground-Floor Bedroom", desc: "Upper floor featuring 4 full suites and a glass-railed balcony. Ground floor with spacious living room and kitchen, bedroom, full laundry area, and bathroom." },
+          4: { code: "SYS-04 · LEISURE & PARKING", title: "Pool, BBQ Pavilion & 5-Car Garage", desc: "Outdoor leisure area with the swimming pool positioned between the front veranda and the covered BBQ pavilion, plus storage room and parking for up to 5 cars." }
         }
       }
     };
 
     let currentLang = 'pt';
     let currentPoint = 1;
+    let currentGallery = 'main';
     let currentSlide = 0;
 
     function setLang(lang) {
@@ -814,7 +814,8 @@
       document.getElementById('bp-desc').textContent = data.desc;
     }
 
-    function openGallery(index) {
+    function openGallery(galleryKey, index) {
+      currentGallery = galleryKey;
       currentSlide = index;
       renderSlide();
       document.getElementById('lightbox').classList.add('active');
@@ -833,17 +834,19 @@
     }
 
     function changeSlide(step) {
-      currentSlide = (currentSlide + step + guestHousePhotos.length) % guestHousePhotos.length;
+      const list = galleries[currentGallery];
+      currentSlide = (currentSlide + step + list.length) % list.length;
       renderSlide();
     }
 
     function renderSlide() {
-      const photo = guestHousePhotos[currentSlide];
+      const list = galleries[currentGallery];
+      const photo = list[currentSlide];
       const img = document.getElementById('lightbox-img');
       img.src = photo.src;
       img.alt = photo[currentLang];
       document.getElementById('lightbox-caption').textContent = photo[currentLang];
-      document.getElementById('lightbox-counter').textContent = `${currentSlide + 1} / ${guestHousePhotos.length}`;
+      document.getElementById('lightbox-counter').textContent = `${currentSlide + 1} / ${list.length}`;
     }
 
     document.addEventListener('keydown', (e) => {
