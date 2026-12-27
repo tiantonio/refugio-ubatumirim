@@ -361,6 +361,7 @@
       background: rgba(7, 19, 34, 0.85);
       box-shadow: 0 0 40px rgba(56, 189, 248, 0.08);
       overflow: hidden;
+      cursor: zoom-in;
     }
 
     .blueprint-canvas img {
@@ -368,6 +369,11 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .blueprint-canvas:hover img {
+      transform: scale(1.02);
     }
 
     .hotspot-bar {
@@ -445,12 +451,12 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      max-width: 1000px;
+      max-width: 1100px;
     }
 
     .lightbox-stage img {
-      max-width: 90%;
-      max-height: 78vh;
+      max-width: 92%;
+      max-height: 82vh;
       border-radius: 10px;
       object-fit: contain;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
@@ -477,6 +483,10 @@
 
     .lightbox-nav:hover {
       background: rgba(255, 255, 255, 0.28);
+    }
+
+    .lightbox-nav.hidden {
+      display: none;
     }
 
     .lightbox-prev { left: 0; }
@@ -540,8 +550,8 @@
         <a href="#ownership" data-i18n="navSale">Aquisição</a>
       </nav>
       <div class="lang-toggle">
-        <button class="lang-btn active" onclick="setLang('pt')">PT</button>
-        <button class="lang-btn" onclick="setLang('en')">EN</button>
+        <button type="button" class="lang-btn active" onclick="setLang('pt')">PT</button>
+        <button type="button" class="lang-btn" onclick="setLang('en')">EN</button>
       </div>
     </div>
   </header>
@@ -571,7 +581,7 @@
     </div>
 
     <div class="stays-grid">
-      <!-- Casa Maior (com capa clicável -> abre galeria de 11 fotos) -->
+      <!-- Casa Maior -->
       <article class="stay-card">
         <div class="stay-img-cover" onclick="openGallery('main', 0)" role="button" tabindex="0" aria-label="Abrir galeria de fotos da Casa Maior">
           <img src="image/casa-maior-fachada.jpeg" alt="Fachada principal da Casa Maior" />
@@ -585,13 +595,13 @@
             <li data-i18n="featSuites">4 Suítes + 1 Quarto</li>
             <li data-i18n="featAC">Ar-condicionado</li>
             <li>Starlink</li>
-            <li data-i18n="featPool">Piscina & Quiosque</li>
+            <li data-i18n="featPool">Piscina &amp; Quiosque</li>
           </ul>
           <a href="https://www.airbnb.com.br/rooms/41148840" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="btnBookMain">Ver disponibilidade no Airbnb</a>
         </div>
       </article>
 
-      <!-- Casa Menor (com capa clicável -> abre galeria de 7 fotos) -->
+      <!-- Casa Menor -->
       <article class="stay-card">
         <div class="stay-img-cover" onclick="openGallery('guest', 0)" role="button" tabindex="0" aria-label="Abrir galeria de fotos da Casa Menor">
           <img src="image/casa-menor-fachada.jpeg" alt="Fachada e varanda da Casa Menor" />
@@ -617,22 +627,23 @@
     <div class="section-header">
       <span class="eyebrow" data-i18n="saleEyebrow">Oportunidade de Aquisição</span>
       <h2 data-i18n="saleTitle">Raio-X da Propriedade Completa</h2>
-      <p data-i18n="saleSubtitle">A venda engloba o terreno inteiro com as duas casas. Clique nos pontos técnicos do blueprint para explorar a estrutura.</p>
+      <p data-i18n="saleSubtitle">A venda engloba o terreno inteiro com as duas casas. Clique nos pontos técnicos ou na planta para ampliar.</p>
     </div>
 
     <div class="blueprint-wrapper">
-      <div class="blueprint-canvas">
+      <div class="blueprint-canvas" onclick="openGallery('blueprint', 0)" role="button" tabindex="0" aria-label="Ampliar planta técnica">
         <img src="image/casa-maior-blueprint.jpeg?v=2" alt="Planta Técnica Casa Maior" />
+        <span class="photo-badge" data-i18n="bpZoomBadge">Ampliar planta</span>
       </div>
 
       <div class="blueprint-panel">
         <div class="hotspot-bar">
-          <button class="hotspot active" onclick="selectPoint(1, this)">01 · Estrutura</button>
-          <button class="hotspot" onclick="selectPoint(2, this)">02 · Elétrica</button>
-          <button class="hotspot" onclick="selectPoint(3, this)">03 · Ambientes</button>
-          <button class="hotspot" onclick="selectPoint(4, this)">04 · Lazer</button>
+          <button type="button" class="hotspot active" data-point="1" onclick="selectPoint(1)" data-i18n="tab1">01 · Estrutura</button>
+          <button type="button" class="hotspot" data-point="2" onclick="selectPoint(2)" data-i18n="tab2">02 · Elétrica</button>
+          <button type="button" class="hotspot" data-point="3" onclick="selectPoint(3)" data-i18n="tab3">03 · Ambientes</button>
+          <button type="button" class="hotspot" data-point="4" onclick="selectPoint(4)" data-i18n="tab4">04 · Lazer</button>
         </div>
-        <div class="blueprint-code" id="bp-code">SYS-01 · ESTRUTURA & MADEIRAMENTO</div>
+        <div class="blueprint-code" id="bp-code">SYS-01 · ESTRUTURA &amp; MADEIRAMENTO</div>
         <h3 id="bp-title">3 Lajes, Pé-Direito Alto e Castanheira</h3>
         <p id="bp-desc">Construção em 2 pavimentos (térreo e 1º andar) com estrutura sólida de 3 lajes, pé-direito alto para excelente ventilação natural e madeiramento estrutural 100% em castanheira, garantindo altíssima resistência.</p>
         <a id="whatsapp-btn" href="https://wa.me/5511999550065?text=Ol%C3%A1!%20Tenho%20interesse%20em%20saber%20mais%20sobre%20a%20venda%20da%20propriedade%20em%20Ubatumirim." target="_blank" rel="noopener" class="btn btn-whatsapp" data-i18n="btnWhatsapp">
@@ -644,11 +655,11 @@
 
   <!-- LIGHTBOX / CARROSSEL DE FOTOS -->
   <div class="lightbox" id="lightbox" onclick="closeGalleryOnBackdrop(event)">
-    <button class="lightbox-close" onclick="closeGallery()" aria-label="Fechar">&times;</button>
+    <button type="button" class="lightbox-close" onclick="closeGallery()" aria-label="Fechar">&times;</button>
     <div class="lightbox-stage">
-      <button class="lightbox-nav lightbox-prev" onclick="changeSlide(-1)" aria-label="Foto anterior">&#8249;</button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" onclick="changeSlide(-1)" aria-label="Foto anterior">&#8249;</button>
       <img id="lightbox-img" src="" alt="Foto ampliada" />
-      <button class="lightbox-nav lightbox-next" onclick="changeSlide(1)" aria-label="Próxima foto">&#8250;</button>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" onclick="changeSlide(1)" aria-label="Próxima foto">&#8250;</button>
     </div>
     <div class="lightbox-info">
       <div id="lightbox-caption"></div>
@@ -683,6 +694,9 @@
         { src: "image/casa-menor-sala-tv.jpeg", pt: "Sala de Estar com TV", en: "Living Room with TV" },
         { src: "image/casa-menor-quarto.jpeg", pt: "Quarto com Ar-Condicionado", en: "Bedroom with Air Conditioning" },
         { src: "image/casa-menor-banheiro.jpeg", pt: "Banheiro", en: "Bathroom" }
+      ],
+      blueprint: [
+        { src: "image/casa-maior-blueprint.jpeg?v=2", pt: "Planta Técnica — Casa Maior e Implantação", en: "Technical Blueprint — Main House & Site Plan" }
       ]
     };
 
@@ -699,6 +713,7 @@
         staysSubtitle: "Escolha a residência ideal para a sua estadia e reserve diretamente pelo Airbnb.",
         mainPhotoBadge: "Ver 11 fotos",
         guestPhotoBadge: "Ver 7 fotos",
+        bpZoomBadge: "Ampliar planta",
         mainTag: "Residência Principal",
         mainTitle: "Casa Maior",
         mainDesc: "Ampla, arejada e cercada pela Mata Atlântica. Ideal para famílias e grupos que buscam conforto total perto da praia de Ubatumirim.",
@@ -714,6 +729,163 @@
         btnBookGuest: "Ver disponibilidade no Airbnb",
         saleEyebrow: "Oportunidade de Aquisição",
         saleTitle: "Raio-X da Propriedade Completa",
-        saleSubtitle: "A venda engloba o terreno inteiro com as duas casas. Clique nos pontos técnicos do blueprint para explorar a estrutura.",
+        saleSubtitle: "A venda engloba o terreno inteiro com as duas casas. Clique nos pontos técnicos ou na planta para ampliar.",
+        tab1: "01 · Estrutura",
+        tab2: "02 · Elétrica",
+        tab3: "03 · Ambientes",
+        tab4: "04 · Lazer",
         btnWhatsapp: "Falar sobre a compra no WhatsApp",
-        footer
+        footerText: "Ubatumirim · Ubatuba, São Paulo · Brasil",
+        waText: "Olá! Tenho interesse em saber mais sobre a venda da propriedade em Ubatumirim.",
+        points: {
+          1: { code: "SYS-01 · ESTRUTURA & MADEIRAMENTO", title: "3 Lajes, Pé-Direito Alto e Castanheira", desc: "Construção em 2 pavimentos (térreo e 1º andar) com estrutura sólida de 3 lajes, pé-direito alto para excelente ventilação natural e madeiramento estrutural 100% em castanheira, garantindo altíssima resistência." },
+          2: { code: "SYS-02 · ELÉTRICA, AUTOMAÇÃO & HIDRÁULICA", title: "Fiação Nova, Segurança e Manutenção Fácil", desc: "Sistema elétrico com fiação completamente nova, automação residencial e vigilância por câmeras. Caixa d'água externa posicionada para aproveitar o ambiente e facilitar qualquer manutenção." },
+          3: { code: "SYS-03 · AMBIENTES INTERNOS", title: "4 Suítes Superiores + 1 Dormitório Térreo", desc: "Pavimento superior com 4 suítes completas e varanda com guarda-corpo de vidro. Térreo com sala e cozinha amplas, dormitório, lavanderia e banheiro completos." },
+          4: { code: "SYS-04 · LAZER & GARAGEM", title: "Piscina entre Varanda e Quiosque + 5 Vagas", desc: "Área externa completa com piscina posicionada entre a varanda frontal da casa e o quiosque com churrasqueira, além de depósito e garagem para até 5 carros." }
+        }
+      },
+      en: {
+        navStays: "Stays",
+        navSale: "Ownership",
+        heroEyebrow: "Ubatumirim · Ubatuba, Brazil",
+        heroTitle: "A forest sanctuary just steps from the ocean.",
+        heroSubtitle: "Two fully equipped residences with A/C, Starlink internet, and meticulous annual upkeep in one of Brazil's most preserved beaches.",
+        heroBtnStays: "Book a Stay",
+        heroBtnSale: "Explore Property",
+        staysTitle: "Seasonal Stays",
+        staysSubtitle: "Choose the ideal residence for your trip and book directly on Airbnb.",
+        mainPhotoBadge: "View 11 photos",
+        guestPhotoBadge: "View 7 photos",
+        bpZoomBadge: "Expand blueprint",
+        mainTag: "Main Residence",
+        mainTitle: "Main House",
+        mainDesc: "Spacious, airy, and surrounded by Atlantic Forest. Ideal for families and groups looking for complete comfort near Ubatumirim beach.",
+        featSuites: "4 Suites + 1 Bedroom",
+        featAC: "Air Conditioning",
+        featPool: "Pool & BBQ Pavilion",
+        btnBookMain: "Check availability on Airbnb",
+        guestTag: "Guest Residence",
+        guestTitle: "Guest House",
+        guestDesc: "Cozy and independent, located on the same privileged lot. Perfect for couples or private stays with the same high building standard.",
+        featAC2: "Air Conditioning",
+        featNature: "Forest View",
+        btnBookGuest: "Check availability on Airbnb",
+        saleEyebrow: "Acquisition Opportunity",
+        saleTitle: "Full Property Blueprint",
+        saleSubtitle: "The sale includes the entire lot with both residences. Click the technical tabs or the blueprint to expand.",
+        tab1: "01 · Structure",
+        tab2: "02 · Electrical",
+        tab3: "03 · Layout",
+        tab4: "04 · Leisure",
+        btnWhatsapp: "Inquire about purchase on WhatsApp",
+        footerText: "Ubatumirim · Ubatuba, São Paulo · Brazil",
+        waText: "Hello! I'm interested in learning more about purchasing the property in Ubatumirim.",
+        points: {
+          1: { code: "SYS-01 · STRUCTURE & TIMBER", title: "3-Slab Build, High Ceilings & Hardwood", desc: "Two-story construction (ground and upper floor) built on a solid 3-slab structure, high ceilings for natural cross-ventilation, and structural framing in durable castanheira hardwood." },
+          2: { code: "SYS-02 · ELECTRICAL, AUTOMATION & WATER", title: "New Wiring, Smart Security & Easy Access", desc: "Completely new electrical wiring, home automation, and camera surveillance. External water tank integrated into the setting for natural efficiency and straightforward maintenance." },
+          3: { code: "SYS-03 · INTERIOR LAYOUT", title: "4 Upper Suites + 1 Ground-Floor Bedroom", desc: "Upper floor featuring 4 full suites and a glass-railed balcony. Ground floor with spacious living room and kitchen, bedroom, full laundry area, and bathroom." },
+          4: { code: "SYS-04 · LEISURE & PARKING", title: "Pool, BBQ Pavilion & 5-Car Garage", desc: "Outdoor leisure area with the swimming pool positioned between the front veranda and the covered BBQ pavilion, plus storage room and parking for up to 5 cars." }
+        }
+      }
+    };
+
+    let currentLang = 'pt';
+    let currentPoint = 1;
+    let currentGallery = 'main';
+    let currentSlide = 0;
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.querySelectorAll('.lang-btn').forEach(function (btn, idx) {
+        btn.classList.toggle('active', (lang === 'pt' && idx === 0) || (lang === 'en' && idx === 1));
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      const waBtn = document.getElementById('whatsapp-btn');
+      if (waBtn) {
+        waBtn.href = 'https://wa.me/5511999550065?text=' + encodeURIComponent(translations[lang].waText);
+      }
+
+      updateBlueprintPanel();
+
+      if (document.getElementById('lightbox').classList.contains('active')) {
+        renderSlide();
+      }
+    }
+
+    function selectPoint(point) {
+      currentPoint = point;
+      document.querySelectorAll('.hotspot').forEach(function (btn) {
+        const btnPoint = Number(btn.getAttribute('data-point'));
+        btn.classList.toggle('active', btnPoint === point);
+      });
+      updateBlueprintPanel();
+    }
+
+    function updateBlueprintPanel() {
+      const data = translations[currentLang].points[currentPoint];
+      document.getElementById('bp-code').textContent = data.code;
+      document.getElementById('bp-title').textContent = data.title;
+      document.getElementById('bp-desc').textContent = data.desc;
+    }
+
+    function openGallery(galleryKey, index) {
+      currentGallery = galleryKey;
+      currentSlide = index;
+      renderSlide();
+      document.getElementById('lightbox').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeGallery() {
+      document.getElementById('lightbox').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function closeGalleryOnBackdrop(e) {
+      if (e.target.id === 'lightbox') {
+        closeGallery();
+      }
+    }
+
+    function changeSlide(step) {
+      const list = galleries[currentGallery];
+      if (list.length <= 1) return;
+      currentSlide = (currentSlide + step + list.length) % list.length;
+      renderSlide();
+    }
+
+    function renderSlide() {
+      const list = galleries[currentGallery];
+      const photo = list[currentSlide];
+      const img = document.getElementById('lightbox-img');
+      img.src = photo.src;
+      img.alt = photo[currentLang];
+      document.getElementById('lightbox-caption').textContent = photo[currentLang];
+
+      const isSingle = list.length <= 1;
+      document.getElementById('lightbox-prev').classList.toggle('hidden', isSingle);
+      document.getElementById('lightbox-next').classList.toggle('hidden', isSingle);
+      document.getElementById('lightbox-counter').textContent = isSingle ? '' : (currentSlide + 1) + ' / ' + list.length;
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (!document.getElementById('lightbox').classList.contains('active')) return;
+      if (e.key === 'Escape') closeGallery();
+      if (e.key === 'ArrowRight') changeSlide(1);
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+
+    const bgVideo = document.getElementById('bg-video');
+    if (bgVideo) {
+      bgVideo.playbackRate = 0.5;
+    }
+  </script>
+</body>
+</html>
